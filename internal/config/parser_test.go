@@ -186,7 +186,7 @@ func TestParser(t *testing.T) {
 		require.ElementsMatch(t, []string{"a", "b", "c"}, keys)
 	})
 
-	t.Run("Should accept ANSI color indices in theme", func(t *testing.T) {
+	t.Run("Should accept ANSI and terminal colors in theme", func(t *testing.T) {
 		cwd := Testwd(t)
 		parsed, err := ParseConfig(Location{
 			ConfigFlag:       path.Join(cwd, "testdata/ansi-color-config.yml"),
@@ -197,6 +197,7 @@ func TestParser(t *testing.T) {
 		require.Equal(t, Color("12"), parsed.Theme.Colors.Inline.Text.Primary)
 		require.Equal(t, Color("013"), parsed.Theme.Colors.Inline.Border.Primary)
 		require.Equal(t, Color("008"), parsed.Theme.Colors.Inline.Background.Selected)
+		require.Equal(t, ColorTerminalDefault, parsed.Theme.Colors.Inline.Text.Actor)
 	})
 }
 
@@ -230,12 +231,17 @@ func TestValidateColor(t *testing.T) {
 	type testColor struct {
 		Val Color `validate:"omitempty,color"`
 	}
+	type testSelectedColor struct {
+		Val Color `validate:"omitempty,selectedcolor"`
+	}
 
 	valid := []string{
 		// hex colors
 		"#FFF", "#fff", "#a3c", "#FF0000", "#aa33cc",
 		// ANSI color indices (0-255)
 		"0", "1", "15", "16", "127", "255",
+		// terminal default
+		string(ColorTerminalDefault),
 		// with leading zeros (lipgloss treats identically via strconv.Atoi)
 		"000", "008", "013", "077",
 		// empty is allowed by omitempty
@@ -247,8 +253,9 @@ func TestValidateColor(t *testing.T) {
 	}
 
 	invalid := []string{
+		string(ColorTerminalReverse),
 		"256", "999", "-1", // out of range
-		"abc", "red", "0xFF", // not numeric, not hex format
+		"abc", "red", "0xFF", "default", "Default", // invalid color values
 		"#GG00FF", "#12345", // bad hex
 		"#1234567", // too long
 	}
@@ -256,6 +263,9 @@ func TestValidateColor(t *testing.T) {
 		err := validate.Struct(testColor{Val: Color(v)})
 		assert.Errorf(t, err, "expected %q to be invalid", v)
 	}
+
+	err := validate.Struct(testSelectedColor{Val: ColorTerminalReverse})
+	assert.NoError(t, err)
 }
 
 func setupConfigEnvVar(t *testing.T) func() {

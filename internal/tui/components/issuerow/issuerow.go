@@ -2,10 +2,10 @@ package issuerow
 
 import (
 	"fmt"
+	"image/color"
 	"strings"
 
 	"charm.land/lipgloss/v2"
-	"charm.land/lipgloss/v2/compat"
 
 	"github.com/dlvhdr/gh-dash/v4/internal/data"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/common"
@@ -88,9 +88,8 @@ func (issue *Issue) renderTitle(isSelected bool) string {
 	pillStyle := issue.Ctx.Styles.PrView.PillStyle
 	after := ""
 	if isSelected {
-		bg := issue.Ctx.Theme.SelectedBackground
-		pillStyle = pillStyle.BorderLeftBackground(bg).BorderRightBackground(bg)
-		after = common.StylePrefix(lipgloss.NewStyle().Background(bg))
+		pillStyle = issue.Ctx.Theme.SelectionBorderStyle(pillStyle)
+		after = common.StylePrefix(issue.Ctx.Theme.SelectionStyle(lipgloss.NewStyle()))
 	}
 	return common.RenderIssueTypePill(*issue.Data.IssueType, pillStyle) + after + " " + title
 }
@@ -116,7 +115,7 @@ func (issue *Issue) renderStatus() string {
 }
 
 // LinkedPrsColor is the color for the issue's linked PRs: the color of the state their State() sums up to.
-func (issue *Issue) LinkedPrsColor() compat.AdaptiveColor {
+func (issue *Issue) LinkedPrsColor() color.Color {
 	switch issue.Data.LinkedPrs.State() {
 	case "OPEN":
 		return issue.Ctx.Styles.Colors.OpenPR

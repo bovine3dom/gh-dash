@@ -52,7 +52,7 @@ func (m Model) View() string {
 	} else {
 		helpIndicator := lipgloss.NewStyle().
 			Background(m.ctx.Theme.FaintText).
-			Foreground(m.ctx.Theme.SelectedBackground).
+			Foreground(m.ctx.Theme.PrimaryText).
 			Padding(0, 1).
 			Render("? help")
 		donationIndicator := zone.Mark("donate", lipgloss.NewStyle().

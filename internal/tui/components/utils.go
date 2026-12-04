@@ -2,11 +2,11 @@ package components
 
 import (
 	"fmt"
+	"image/color"
 	"strconv"
 	"strings"
 
 	"charm.land/lipgloss/v2"
-	"charm.land/lipgloss/v2/compat"
 
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/constants"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/context"
@@ -44,7 +44,7 @@ func RenderIssueTitle(
 	prNumber := ""
 	if ctx.Config.Theme.Ui.Table.Compact {
 		prNumber = fmt.Sprintf("#%d ", number)
-		var prNumberFg compat.AdaptiveColor
+		var prNumberFg color.Color
 		if state != "OPEN" {
 			prNumberFg = ctx.Theme.FaintText
 		} else {

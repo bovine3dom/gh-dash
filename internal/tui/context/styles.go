@@ -204,10 +204,9 @@ func InitStyles(theme theme.Theme) Styles {
 		Faint(true).
 		PaddingLeft(1).
 		MarginBottom(1)
-	s.Section.KeyStyle = lipgloss.NewStyle().
+	s.Section.KeyStyle = theme.SelectionStyle(lipgloss.NewStyle().
 		Foreground(theme.PrimaryText).
-		Background(theme.SelectedBackground).
-		Padding(0, 1)
+		Padding(0, 1))
 
 	s.PrSection.CiCellWidth = lipgloss.Width("  ")
 	s.PrSection.LinesCellWidth = lipgloss.Width(" 123450 / -123450 ")
@@ -246,16 +245,14 @@ func InitStyles(theme theme.Theme) Styles {
 		BorderTop(true).
 		BorderForeground(theme.PrimaryBorder)
 
-	s.ListViewPort.PagerStyle = lipgloss.NewStyle().
+	s.ListViewPort.PagerStyle = theme.SelectionStyle(lipgloss.NewStyle().
 		Padding(0, 1).
-		Background(theme.SelectedBackground).
-		Foreground(theme.FaintText)
+		Foreground(theme.FaintText))
 
 	s.Table.CellStyle = lipgloss.NewStyle().PaddingLeft(1).
 		PaddingRight(1).
 		MaxHeight(1)
-	s.Table.SelectedCellStyle = s.Table.CellStyle.
-		Background(theme.SelectedBackground)
+	s.Table.SelectedCellStyle = theme.SelectionStyle(s.Table.CellStyle)
 	s.Table.TitleCellStyle = s.Table.CellStyle.
 		Bold(true).
 		Foreground(theme.PrimaryText)
@@ -269,11 +266,10 @@ func InitStyles(theme theme.Theme) Styles {
 	s.Tabs.Tab = lipgloss.NewStyle().
 		Faint(true).
 		Padding(0, 2)
-	s.Tabs.ActiveTab = s.Tabs.Tab.
+	s.Tabs.ActiveTab = theme.SelectionStyle(s.Tabs.Tab.
 		Faint(false).
 		Bold(true).
-		Background(theme.SelectedBackground).
-		Foreground(theme.PrimaryText)
+		Foreground(theme.PrimaryText))
 	s.Tabs.OverflowIndicator = s.Common.FaintTextStyle.Bold(true).Padding(0, 1)
 	s.Tabs.TabSeparator = lipgloss.NewStyle().
 		Foreground(theme.SecondaryBorder)
@@ -322,11 +318,10 @@ func InitStyles(theme theme.Theme) Styles {
 		Foreground(theme.FaintText).
 		Italic(true)
 
-	s.KeyHint = lipgloss.NewStyle().
+	s.KeyHint = theme.SelectionStyle(lipgloss.NewStyle().
 		PaddingLeft(1).
 		PaddingRight(1).
-		Background(theme.SelectedBackground).
-		Foreground(theme.PrimaryText)
+		Foreground(theme.PrimaryText))
 
 	return s
 }

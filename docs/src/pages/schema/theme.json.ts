@@ -1,4 +1,10 @@
 // Outputs: /schema.json
+const colorPattern = "^(terminal-default|#([a-fA-F0-9]{6}|[a-fA-F0-9]{3}))$";
+const selectedColorPattern = colorPattern.replace(
+  "terminal-default",
+  "terminal-default|terminal-reverse",
+);
+
 export function GET() {
   return new Response(
     JSON.stringify({
@@ -88,7 +94,7 @@ export function GET() {
         colors: {
           title: "Theme Colors",
           description:
-            "Defines text, background, and border colors for the dashboard.",
+            "Defines dashboard colors. Each color accepts a hex value or `terminal-default`. Set `background.selected` to `terminal-reverse` to reverse terminal colors for selected items.",
           type: "object",
           required: [],
           properties: {
@@ -101,51 +107,47 @@ export function GET() {
               properties: {
                 primary: {
                   title: "Primary Text Color",
-                  description:
-                    "Specifies the color for active text. Must be a valid hex color, like `#a3c` or `#aa33cc`.",
+                  description: "Specifies the color for active text.",
                   type: "string",
                   default: "#ffffff",
-                  pattern: "^#([a-fA-F0-9]{6}|[a-fA-F0-9]{3})$",
+                  pattern: colorPattern,
                 },
                 secondary: {
                   title: "Secondary Text Color",
-                  description:
-                    "Specifies the color for important text. Must be a valid hex color, like `#a3c` or `#aa33cc`.",
+                  description: "Specifies the color for important text.",
                   type: "string",
                   default: "#c6c6c6",
-                  pattern: "^#([a-fA-F0-9]{6}|[a-fA-F0-9]{3})$",
+                  pattern: colorPattern,
                 },
                 inverted: {
                   title: "Inverted Text Color",
                   description:
-                    "Specifies the color for text on an inverted background. Must be a valid hex color, like `#a3c` or `#aa33cc`.",
+                    "Specifies the color for text on an inverted background.",
                   type: "string",
                   default: "#303030",
-                  pattern: "^#([a-fA-F0-9]{6}|[a-fA-F0-9]{3})$",
+                  pattern: colorPattern,
                 },
                 faint: {
                   title: "Faint Text Color",
-                  description:
-                    "Specifies the color for informational text. Must be a valid hex color, like `#a3c` or `#aa33cc`.",
+                  description: "Specifies the color for informational text.",
                   type: "string",
                   default: "#8a8a8a",
-                  pattern: "^#([a-fA-F0-9]{6}|[a-fA-F0-9]{3})$",
+                  pattern: colorPattern,
                 },
                 warning: {
                   title: "Warning Text Color",
                   description:
-                    "Specifies the color for warning or error text. Must be a valid hex color, like `#a3c` or `#aa33cc`.",
+                    "Specifies the color for warning or error text.",
                   type: "string",
                   default: "#800000",
-                  pattern: "^#([a-fA-F0-9]{6}|[a-fA-F0-9]{3})$",
+                  pattern: colorPattern,
                 },
                 success: {
                   title: "Success Text Color",
-                  description:
-                    "Specifies the color for success text. Must be a valid hex color, like `#a3c` or `#aa33cc`.",
+                  description: "Specifies the color for success text.",
                   type: "string",
                   default: "#008000",
-                  pattern: "^#([a-fA-F0-9]{6}|[a-fA-F0-9]{3})$",
+                  pattern: colorPattern,
                 },
               },
             },
@@ -158,10 +160,10 @@ export function GET() {
                 selected: {
                   title: "Selected Background Color",
                   description:
-                    "Defines the background color for selected items. Must be a valid hex color, like `#a3c` or `#aa33cc`.",
+                    "Defines the selected-item background. Use `terminal-reverse` to swap the terminal's default foreground and background colors.",
                   type: "string",
                   default: "#808080",
-                  pattern: "^#([a-fA-F0-9]{6}|[a-fA-F0-9]{3})$",
+                  pattern: selectedColorPattern,
                 },
               },
             },
@@ -174,26 +176,26 @@ export function GET() {
                 primary: {
                   title: "Primary Border Color",
                   description:
-                    "Defines the border color for primary elements. Must be a valid hex color, like `#a3c` or `#aa33cc`.",
+                    "Defines the border color for primary elements.",
                   type: "string",
                   default: "#808080",
-                  pattern: "^#([a-fA-F0-9]{6}|[a-fA-F0-9]{3})$",
+                  pattern: colorPattern,
                 },
                 secondary: {
                   title: "Secondary Border Color",
                   description:
-                    "Defines the border color for secondary elements. Must be a valid hex color, like `#a3c` or `#aa33cc`.",
+                    "Defines the border color for secondary elements.",
                   type: "string",
                   default: "#c0c0c0",
-                  pattern: "^#([a-fA-F0-9]{6}|[a-fA-F0-9]{3})$",
+                  pattern: colorPattern,
                 },
                 faint: {
                   title: "Faint Border Color",
                   description:
-                    "Defines the border color between rows in the table. Must be a valid hex color, like `#a3c` or `#aa33cc`.",
+                    "Defines the border color between rows in the table.",
                   type: "string",
                   default: "#000000",
-                  pattern: "^#([a-fA-F0-9]{6}|[a-fA-F0-9]{3})$",
+                  pattern: colorPattern,
                 },
               },
             },
@@ -207,42 +209,42 @@ export function GET() {
                   description:
                     "Specifies the icon color for the new-contributor-role icon.",
                   type: "string",
-                  pattern: "^#([a-fA-F0-9]{6}|[a-fA-F0-9]{3})$",
+                  pattern: colorPattern,
                 },
                 contributor: {
                   title: "Contributor Role Icon Color",
                   description:
                     "Specifies the icon color for the contributor-role icon.",
                   type: "string",
-                  pattern: "^#([a-fA-F0-9]{6}|[a-fA-F0-9]{3})$",
+                  pattern: colorPattern,
                 },
                 collaborator: {
                   title: "Collaborator Role Icon Color",
                   description:
                     "Specifies the icon color for the collaborator-role icon.",
                   type: "string",
-                  pattern: "^#([a-fA-F0-9]{6}|[a-fA-F0-9]{3})$",
+                  pattern: colorPattern,
                 },
                 member: {
                   title: "Member Role Icon Color",
                   description:
                     "Specifies the icon color for the member-role icon.",
                   type: "string",
-                  pattern: "^#([a-fA-F0-9]{6}|[a-fA-F0-9]{3})$",
+                  pattern: colorPattern,
                 },
                 owner: {
                   title: "Owner Role Icon Color",
                   description:
                     "Specifies the icon color for the owner-role icon.",
                   type: "string",
-                  pattern: "^#([a-fA-F0-9]{6}|[a-fA-F0-9]{3})$",
+                  pattern: colorPattern,
                 },
                 unknownrole: {
                   title: "Unknown Role Icon Color",
                   description:
                     "Specifies the icon color for the unknown-role icon.",
                   type: "string",
-                  pattern: "^#([a-fA-F0-9]{6}|[a-fA-F0-9]{3})$",
+                  pattern: colorPattern,
                 },
               },
             },

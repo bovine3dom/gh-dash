@@ -24,6 +24,7 @@ import (
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/context"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/keys"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/markdown"
+	"github.com/dlvhdr/gh-dash/v4/internal/tui/theme"
 	"github.com/dlvhdr/gh-dash/v4/internal/utils"
 )
 
@@ -276,7 +277,7 @@ func (m *Model) renderStatusPill() string {
 	switch m.pr.Data.Primary.State {
 	case "OPEN":
 		if m.pr.Data.Primary.IsDraft {
-			bgColor = m.ctx.Theme.FaintText.Dark
+			bgColor = theme.DarkColor(m.ctx.Theme.FaintText)
 		} else {
 			bgColor = m.ctx.Styles.Colors.OpenPR.Dark
 		}
@@ -302,7 +303,7 @@ func (m *Model) renderLinkedIssuesPill() string {
 	if count == 1 {
 		noun = "issue"
 	}
-	bgColor := m.ctx.Theme.FaintText.Dark
+	bgColor := theme.DarkColor(m.ctx.Theme.FaintText)
 	return m.ctx.Styles.PrView.PillStyle.
 		BorderForeground(bgColor).
 		Background(bgColor).
@@ -314,7 +315,7 @@ func (m *Model) renderConflictsPill() string {
 	if !m.pr.HasConflicts() {
 		return ""
 	}
-	bgColor := m.ctx.Theme.WarningText.Dark
+	bgColor := theme.DarkColor(m.ctx.Theme.WarningText)
 	return m.ctx.Styles.PrView.PillStyle.
 		BorderForeground(bgColor).
 		Background(bgColor).
@@ -328,7 +329,7 @@ func (m *Model) renderUnresolvedThreadsPill() string {
 	if count == 0 {
 		return ""
 	}
-	bgColor := m.ctx.Theme.WarningText.Dark
+	bgColor := theme.DarkColor(m.ctx.Theme.WarningText)
 	return m.ctx.Styles.PrView.PillStyle.
 		BorderForeground(bgColor).
 		Background(bgColor).
@@ -584,9 +585,8 @@ func (m *Model) renderSummary() string {
 				lipgloss.JoinHorizontal(
 					lipgloss.Top,
 					lipgloss.NewStyle().Bold(true).Italic(true).Render("Press "),
-					lipgloss.NewStyle().
-						Background(m.ctx.Theme.SelectedBackground).
-						Foreground(m.ctx.Theme.PrimaryText).
+					m.ctx.Theme.SelectionStyle(lipgloss.NewStyle().
+						Foreground(m.ctx.Theme.PrimaryText)).
 						Render("e"),
 					lipgloss.NewStyle().Bold(true).Italic(true).Render(" to read more..."),
 				),

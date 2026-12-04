@@ -113,7 +113,7 @@ func (b *Branch) renderLines(isSelected bool) string {
 
 	baseStyle := lipgloss.NewStyle()
 	if isSelected {
-		baseStyle = baseStyle.Background(b.Ctx.Theme.SelectedBackground)
+		baseStyle = b.Ctx.Theme.SelectionStyle(baseStyle)
 	}
 
 	additionsText := baseStyle.
@@ -269,7 +269,7 @@ func (b *Branch) renderBranch(isSelected bool, width int) string {
 func (b *Branch) getBaseStyle(isSelected bool) lipgloss.Style {
 	baseStyle := lipgloss.NewStyle()
 	if isSelected {
-		baseStyle = baseStyle.Background(b.Ctx.Theme.SelectedBackground)
+		baseStyle = b.Ctx.Theme.SelectionStyle(baseStyle)
 	}
 
 	return baseStyle

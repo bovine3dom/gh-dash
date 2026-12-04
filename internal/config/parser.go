@@ -241,6 +241,12 @@ type Pager struct {
 
 type Color string
 
+// ColorTerminalDefault tells gh-dash to use the terminal's default color.
+const ColorTerminalDefault Color = "terminal-default"
+
+// ColorTerminalReverse reverses terminal foreground and background colors for selection.
+const ColorTerminalReverse Color = "terminal-reverse"
+
 func (c Color) String() string {
 	return string(c)
 }
@@ -276,7 +282,7 @@ type ColorThemeBorder struct {
 }
 
 type ColorThemeBackground struct {
-	Selected Color `yaml:"selected" validate:"omitempty,color"`
+	Selected Color `yaml:"selected" validate:"omitempty,selectedcolor"`
 }
 
 type ColorTheme struct {
@@ -814,11 +820,15 @@ func (e parsingError) Error() string {
 
 func validateColor(fl validator.FieldLevel) bool {
 	s := fl.Field().String()
-	if hexColorRegex.MatchString(s) {
+	if s == string(ColorTerminalDefault) || hexColorRegex.MatchString(s) {
 		return true
 	}
 	n, err := strconv.Atoi(s)
 	return err == nil && n >= 0 && n <= 255
+}
+
+func validateSelectedColor(fl validator.FieldLevel) bool {
+	return fl.Field().String() == string(ColorTerminalReverse) || validateColor(fl)
 }
 
 func initParser() ConfigParser {
@@ -833,6 +843,7 @@ func initParser() ConfigParser {
 	})
 
 	validate.RegisterValidation("color", validateColor)
+	validate.RegisterValidation("selectedcolor", validateSelectedColor)
 
 	return ConfigParser{
 		k: koanf.NewWithConf(conf),

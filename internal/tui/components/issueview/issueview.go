@@ -22,6 +22,7 @@ import (
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/context"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/keys"
 	"github.com/dlvhdr/gh-dash/v4/internal/tui/markdown"
+	"github.com/dlvhdr/gh-dash/v4/internal/tui/theme"
 	"github.com/dlvhdr/gh-dash/v4/internal/utils"
 )
 
@@ -212,7 +213,7 @@ func (m *Model) renderLinkedPrsPill() string {
 	if count == 1 {
 		noun = "PR"
 	}
-	bgColor := m.issue.LinkedPrsColor().Dark
+	bgColor := theme.DarkColor(m.issue.LinkedPrsColor())
 	return m.ctx.Styles.PrView.PillStyle.
 		BorderForeground(bgColor).
 		Background(bgColor).

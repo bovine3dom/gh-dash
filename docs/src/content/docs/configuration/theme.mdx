@@ -11,9 +11,20 @@ not the data. Currently, the theme only defines colors and icons. To control how
 and preview pane display for the views, use the [`defaults`], [`prSections`], and
 [`issueSections`] settings.
 
-To define any color for your dashboard, you **must** define **every** color. All properties are
-required properties. Every color for the dashboard's theme must be a valid [hex color] like
-`#a3c` or `#aa33cc`, or an ANSI color index from `0` to `255`.
+Set any colors you want to change. Each color accepts a [hex color] like `#a3c` or `#aa33cc`,
+an ANSI color index from `0` to `255`, or the value `terminal-default`. This value uses the
+terminal's default foreground or background. Set `background.selected` to `terminal-reverse` to
+reverse the terminal's default foreground and background colors for the selected item. An omitted
+color uses gh-dash's built-in color.
+
+```yaml
+theme:
+  colors:
+    text:
+      primary: "terminal-default"
+    background:
+      selected: "terminal-reverse"
+```
 
 To find hex colors to use in your dashboard, visit [`color-hex.com`]. You can browse colors,
 inspect a given color, get alternate shades and tints for a color, derive a color palette, and

@@ -2,10 +2,10 @@ package prrow
 
 import (
 	"fmt"
+	"image/color"
 	"strings"
 
 	"charm.land/lipgloss/v2"
-	"charm.land/lipgloss/v2/compat"
 	"github.com/charmbracelet/x/ansi"
 	checks "github.com/dlvhdr/x/gh-checks"
 
@@ -191,13 +191,13 @@ func (pr *PullRequest) RenderLines(isSelected bool) string {
 	}
 	deletions := max(pr.Data.Primary.Deletions, 0)
 
-	var additionsFg, deletionsFg compat.AdaptiveColor
+	var additionsFg, deletionsFg color.Color
 	additionsFg = pr.Ctx.Theme.SuccessText
 	deletionsFg = pr.Ctx.Theme.ErrorText
 
 	baseStyle := lipgloss.NewStyle()
 	if isSelected {
-		baseStyle = baseStyle.Background(pr.Ctx.Theme.SelectedBackground)
+		baseStyle = pr.Ctx.Theme.SelectionStyle(baseStyle)
 	}
 
 	additionsText := baseStyle.
@@ -241,8 +241,9 @@ func (pr *PullRequest) renderTitle() string {
 func (pr *PullRequest) renderExtendedTitle(isSelected bool) string {
 	baseStyle := lipgloss.NewStyle()
 	if isSelected {
-		baseStyle = baseStyle.Foreground(pr.Ctx.Theme.SecondaryText).
-			Background(pr.Ctx.Theme.SelectedBackground)
+		baseStyle = pr.Ctx.Theme.SelectionStyle(
+			baseStyle.Foreground(pr.Ctx.Theme.SecondaryText),
+		)
 	}
 
 	author := baseStyle.Bold(true).Render(fmt.Sprintf("@%s",
@@ -330,10 +331,8 @@ func (pr *PullRequest) renderLabels(isSelected bool) string {
 
 	rowStyle := lipgloss.NewStyle()
 	if isSelected && pr.Ctx != nil {
-		rowStyle = rowStyle.Background(pr.Ctx.Theme.SelectedBackground)
-		pillStyle = pillStyle.
-			BorderLeftBackground(pr.Ctx.Theme.SelectedBackground).
-			BorderRightBackground(pr.Ctx.Theme.SelectedBackground)
+		rowStyle = pr.Ctx.Theme.SelectionStyle(rowStyle)
+		pillStyle = pr.Ctx.Theme.SelectionBorderStyle(pillStyle)
 	}
 
 	return common.RenderLabels(

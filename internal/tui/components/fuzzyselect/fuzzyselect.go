@@ -260,7 +260,7 @@ func (m *Model) View() string {
 	detailColStyle := lipgloss.NewStyle().Foreground(m.ctx.Theme.FaintText)
 
 	var rows []string
-	selectedBgStyle := lipgloss.NewStyle().Background(m.ctx.Theme.SelectedBackground)
+	selectedBgStyle := m.ctx.Theme.SelectionStyle(lipgloss.NewStyle())
 	maxRowWidth := m.width
 	for i := 0; i < numRows; i++ {
 		if i >= numVisible {
